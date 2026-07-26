@@ -16,7 +16,10 @@ ecovacs_goat_g1 = types.ModuleType("custom_components.ecovacs_goat_g1")
 ecovacs_goat_g1.__path__ = [str(PACKAGE_PATH)]
 sys.modules.setdefault("custom_components.ecovacs_goat_g1", ecovacs_goat_g1)
 
-from custom_components.ecovacs_goat_g1.mower_api import country_api_code
+from custom_components.ecovacs_goat_g1.mower_api import (
+    country_api_code,
+    country_continent,
+)
 
 
 @pytest.mark.parametrize(
@@ -32,3 +35,18 @@ from custom_components.ecovacs_goat_g1.mower_api import country_api_code
 def test_country_api_code_maps_gb_to_uk(country: str, expected: str) -> None:
     """`GB` is rewritten to the `uk` code the API expects; others just lowercase."""
     assert country_api_code(country) == expected
+
+
+@pytest.mark.parametrize(
+    ("country", "expected"),
+    [
+        ("US", "na"),
+        ("DE", "eu"),
+        ("CN", "ww"),
+    ],
+)
+def test_country_continent_selects_ecovacs_data_center(
+    country: str, expected: str
+) -> None:
+    """Each account region must use its matching ECOVACS data center."""
+    assert country_continent(country) == expected
