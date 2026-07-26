@@ -537,4 +537,4 @@ def country_continent(country: str) -> str:
         return "ww"
     if country in EU_COUNTRIES:
         return "eu"
-    return "ww"
+    return "na"
